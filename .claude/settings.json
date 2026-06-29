@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Bash(node node_modules/.pnpm/esbuild@0.21.5/node_modules/esbuild/install.js)",
+      "Bash(node_modules/.bin/esbuild --version)",
+      "Bash(pnpm run *)",
+      "Bash(pnpm exec *)",
+      "Bash(curl -s http://localhost:5174/)",
+      "Bash(node -e \"require\\('playwright'\\)\")",
+      "Bash(npm list *)",
+      "Bash(npx playwright *)",
+      "Read(//private/tmp/**)",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(node /tmp/verify_game.mjs)",
+      "Read(//tmp/**)",
+      "Bash(pkill -f \"vite --port 5174\")",
+      "Bash(sed -i '' 's|http://localhost:5174|http://localhost:5175|g' /tmp/verify_game.mjs)",
+      "Bash(pkill -f \"vite\")",
+      "Bash(curl -s http://localhost:5176/)"
+    ]
+  }
+}

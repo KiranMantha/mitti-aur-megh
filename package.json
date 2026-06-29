@@ -1,0 +1,23 @@
+{
+  "name": "mitti-aur-megh",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "install:skills": "npx skills add https://github.com/pixijs/pixijs-skills"
+  },
+  "packageManager": "pnpm@10.30.2",
+  "dependencies": {
+    "howler": "^2.2.4",
+    "pixi-filters": "^6.1.5",
+    "pixi.js": "^8.19.0"
+  },
+  "devDependencies": {
+    "@types/howler": "^2.2.13",
+    "typescript": "^6.0.3",
+    "vite": "^8.1.0"
+  }
+}
