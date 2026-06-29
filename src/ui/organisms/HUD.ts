@@ -10,6 +10,14 @@ export interface HUDProps extends ComponentProps {
   app: Application;
 }
 
+// Layout constants — explicit so nothing overlaps
+const PAD   = 10;
+const W     = 196;
+const BAR_Y = PAD;           // StatBar starts here; label ~18px + bar ~10px => ends at ~38
+const DAY_Y = 42;            // Day label
+const SEA_Y = 58;            // Season badge (22px tall)
+const PANEL_H = SEA_Y + 22 + PAD; // 90px
+
 export class HUD extends Component<HUDProps> {
   private _waterBar!:    StatBar;
   private _dayLabel!:    Label;
@@ -19,22 +27,18 @@ export class HUD extends Component<HUDProps> {
   private readonly _unsubs: Array<() => void> = [];
 
   protected build(): void {
-    const pad = theme.size.padding;
-    const w   = 200;
-
-    // Warm paper background for HUD panel
     this._bg = new Graphics();
-    this._bg.roundRect(0, 0, w, 80, theme.size.radius)
-      .fill({ color: theme.colour.surface, alpha: 0.82 })
-      .stroke({ color: theme.colour.border, width: 1.5, alpha: 0.8 });
+    this._bg.roundRect(0, 0, W, PANEL_H, theme.size.radius)
+      .fill({ color: theme.colour.surface, alpha: 0.88 })
+      .stroke({ color: theme.colour.border, width: 1.5, alpha: 0.75 });
     this.addChild(this._bg);
 
     this._waterBar = new StatBar({
-      x:     pad,
-      y:     pad,
+      x:     PAD,
+      y:     BAR_Y,
       label: 'Water',
       value: gameStore.get('waterLevel'),
-      width: w - pad * 2,
+      width: W - PAD * 2,
     });
     this.addChild(this._waterBar);
 
@@ -42,19 +46,18 @@ export class HUD extends Component<HUDProps> {
       text:  `Day ${gameStore.get('dayCount')}`,
       size:  'sm',
       color: theme.colour.hudText,
-      x:     pad,
-      y:     44,
+      x:     PAD,
+      y:     DAY_Y,
     });
     this.addChild(this._dayLabel);
 
     this._seasonBadge = new SeasonBadge({
       season: gameStore.get('season'),
-      x:      pad,
-      y:      62,
+      x:      PAD,
+      y:      SEA_Y,
     });
     this.addChild(this._seasonBadge);
 
-    // Store subscriptions
     this._unsubs.push(
       gameStore.on('waterLevel', (v: GameState['waterLevel']) => this._waterBar.setValue(v)),
       gameStore.on('dayCount',   (d: GameState['dayCount'])   => this._dayLabel.setText(`Day ${d}`)),

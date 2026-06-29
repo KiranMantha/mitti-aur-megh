@@ -14,10 +14,12 @@ export interface DialogLineEvents extends Record<string, unknown> {
   typingDone: void;
 }
 
+const PORTRAIT_SIZE = 52;
+const GAP           = 10;
+
 export class DialogLine extends Component<DialogLineProps, DialogLineEvents> {
   private _speakerLabel!: Label;
   private _bodyLabel!:    Label;
-  private _portraitRect!: Graphics;
   private _charIndex  = 0;
   private _elapsed    = 0;
   private _done       = false;
@@ -26,23 +28,30 @@ export class DialogLine extends Component<DialogLineProps, DialogLineEvents> {
   protected build(): void {
     this._fullText = this.props.text;
 
-    // Portrait placeholder rect
+    // Portrait — small warm oval placeholder
     if (this.props.portrait) {
-      this._portraitRect = new Graphics();
-      this._portraitRect.roundRect(0, 0, theme.size.avatarMd, theme.size.avatarMd, 8)
-        .fill({ color: 0x8D6E63, alpha: 0.8 });
-      this.addChild(this._portraitRect);
+      const portrait = new Graphics();
+      // Oval frame
+      portrait.roundRect(0, 0, PORTRAIT_SIZE, PORTRAIT_SIZE, 6)
+        .fill({ color: 0xC4956A, alpha: 0.25 })
+        .stroke({ color: theme.colour.border, width: 1.5, alpha: 0.7 });
+      // Face silhouette hint
+      portrait.ellipse(PORTRAIT_SIZE / 2, PORTRAIT_SIZE * 0.38, 10, 10)
+        .fill({ color: 0x5C3820, alpha: 0.55 });
+      portrait.rect(PORTRAIT_SIZE / 2 - 9, PORTRAIT_SIZE * 0.52, 18, 16)
+        .fill({ color: 0x3A2010, alpha: 0.45 });
+      this.addChild(portrait);
     }
 
-    const xOffset = this.props.portrait ? theme.size.avatarMd + theme.size.gap : 0;
+    const xOffset = this.props.portrait ? PORTRAIT_SIZE + GAP : 0;
 
     if (this.props.speaker) {
       this._speakerLabel = new Label({
         text:  this.props.speaker,
         size:  'sm',
-        color: theme.colour.border,
+        color: theme.colour.border, // warm gold
         x:     xOffset,
-        y:     0,
+        y:     2,
       });
       this.addChild(this._speakerLabel);
     }
@@ -50,9 +59,9 @@ export class DialogLine extends Component<DialogLineProps, DialogLineEvents> {
     this._bodyLabel = new Label({
       text:  '',
       size:  'md',
-      color: 0x3E2723,
+      color: 0x2E1A0A,
       x:     xOffset,
-      y:     this.props.speaker ? 20 : 0,
+      y:     this.props.speaker ? 20 : 8,
     });
     this.addChild(this._bodyLabel);
   }
@@ -86,7 +95,5 @@ export class DialogLine extends Component<DialogLineProps, DialogLineEvents> {
     this.emitEvent('typingDone', undefined as void);
   }
 
-  get isDone(): boolean {
-    return this._done;
-  }
+  get isDone(): boolean { return this._done; }
 }
